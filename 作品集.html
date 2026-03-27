@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Jiali Nie 个人作品集网站，聚焦品牌识别、视觉系统、包装与交互设计。" />
+  <title>Jiali Nie — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@300,400,500,700&f[]=zodiak@400,500,700&display=swap" rel="stylesheet">
+  <style>
+    /* Art direction: personal portfolio for a brand/visual designer → restrained editorial
+       Palette: warm neutral with deep teal accent for calm authority
+       Typography: Zodiak + Satoshi — elegant display with practical body clarity
+       Density: spacious */
+
+    :root, [data-theme="light"] {
+      --text-xs: clamp(0.75rem, 0.7rem + 0.25vw, 0.875rem);
+      --text-sm: clamp(0.875rem, 0.8rem + 0.35vw, 1rem);
+      --text-base: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+      --text-lg: clamp(1.125rem, 1rem + 0.75vw, 1.5rem);
+      --text-xl: clamp(1.5rem, 1.2rem + 1.25vw, 2.25rem);
+      --text-2xl: clamp(2rem, 1.2rem + 2.5vw, 3.5rem);
+      --text-3xl: clamp(2.5rem, 1rem + 4vw, 5rem);
+
+      --space-1: 0.25rem;
+      --space-2: 0.5rem;
+      --space-3: 0.75rem;
+      --space-4: 1rem;
+      --space-5: 1.25rem;
+      --space-6: 1.5rem;
+      --space-8: 2rem;
+      --space-10: 2.5rem;
+      --space-12: 3rem;
+      --space-16: 4rem;
+      --space-20: 5rem;
+      --space-24: 6rem;
+
+      --color-bg: #f7f6f2;
+      --color-surface: #f9f8f5;
+      --color-surface-2: #fbfbf9;
+      --color-surface-offset: #f0ede7;
+      --color-border: #d5d0c8;
+      --color-divider: #ddd8d0;
+      --color-text: #27241e;
+      --color-text-muted: #68655f;
+      --color-text-faint: #9b978f;
+      --color-text-inverse: #f8f6f2;
+      --color-primary: #0d5c63;
+      --color-primary-hover: #0a484d;
+      --color-primary-highlight: #d6e4e0;
+
+      --radius-sm: 0.375rem;
+      --radius-md: 0.5rem;
+      --radius-lg: 0.875rem;
+      --radius-xl: 1.25rem;
+      --radius-full: 9999px;
+
+      --shadow-sm: 0 1px 2px oklch(0.2 0.01 80 / 0.06);
+      --shadow-md: 0 8px 24px oklch(0.2 0.01 80 / 0.08);
+      --shadow-lg: 0 20px 48px oklch(0.2 0.01 80 / 0.12);
+      --transition: 180ms cubic-bezier(0.16, 1, 0.3, 1);
+      --content: 1180px;
+
+      --font-display: 'Zodiak', Georgia, serif;
+      --font-body: 'Satoshi', 'Inter', sans-serif;
+    }
+
+    [data-theme="dark"] {
+      --color-bg: #171614;
+      --color-surface: #1c1b19;
+      --color-surface-2: #23211f;
+      --color-surface-offset: #24221f;
+      --color-border: #393733;
+      --color-divider: #2b2926;
+      --color-text: #d4d1cb;
+      --color-text-muted: #a6a29b;
+      --color-text-faint: #77746e;
+      --color-text-inverse: #1d1b18;
+      --color-primary: #67a7b1;
+      --color-primary-hover: #85bcc4;
+      --color-primary-highlight: #2d3d3f;
+      --shadow-sm: 0 1px 2px oklch(0 0 0 / 0.2);
+      --shadow-md: 0 8px 24px oklch(0 0 0 / 0.28);
+      --shadow-lg: 0 20px 48px oklch(0 0 0 / 0.4);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme]) {
+        --color-bg: #171614;
+        --color-surface: #1c1b19;
+        --color-surface-2: #23211f;
+        --color-surface-offset: #24221f;
+        --color-border: #393733;
+        --color-divider: #2b2926;
+        --color-text: #d4d1cb;
+        --color-text-muted: #a6a29b;
+        --color-text-faint: #77746e;
+        --color-text-inverse: #1d1b18;
+        --color-primary: #67a7b1;
+        --color-primary-hover: #85bcc4;
+        --color-primary-highlight: #2d3d3f;
+      }
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      scroll-padding-top: 6rem;
+    }
+    body {
+      min-height: 100dvh;
+      background: var(--color-bg);
+      color: var(--color-text);
+      font-family: var(--font-body);
+      font-size: var(--text-base);
+      line-height: 1.6;
+    }
+    img, svg { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; border: none; background: none; color: inherit; cursor: pointer; }
+    input, textarea { font: inherit; color: inherit; }
+    :focus-visible {
+      outline: 2px solid var(--color-primary);
+      outline-offset: 3px;
+      border-radius: var(--radius-sm);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    .skip-link {
+      position: absolute;
+      left: var(--space-4);
+      top: -3rem;
+      background: var(--color-primary);
+      color: var(--color-text-inverse);
+      padding: var(--space-3) var(--space-4);
+      border-radius: var(--radius-full);
+      z-index: 999;
+    }
+    .skip-link:focus { top: var(--space-4); }
+
+    .container {
+      width: min(calc(100% - 2rem), var(--content));
+      margin: 0 auto;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(12px);
+      background: color-mix(in oklab, var(--color-bg) 80%, transparent);
+      border-bottom: 1px solid color-mix(in oklab, var(--color-text) 10%, transparent);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 4.5rem;
+      gap: var(--space-4);
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-3);
+      min-height: 44px;
+    }
+    .brand-mark {
+      width: 2rem;
+      height: 2rem;
+      color: var(--color-text);
+      flex: none;
+    }
+    .brand-copy strong {
+      display: block;
+      font-size: var(--text-sm);
+      letter-spacing: 0.02em;
+    }
+    .brand-copy span {
+      display: block;
+      font-size: var(--text-xs);
+      color: var(--color-text-muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      flex-wrap: wrap;
+    }
+    nav a,
+    .theme-toggle {
+      min-height: 44px;
+      min-width: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 var(--space-4);
+      border-radius: var(--radius-full);
+      font-size: var(--text-sm);
+      color: var(--color-text-muted);
+    }
+    nav a:hover,
+    nav a[aria-current="page"],
+    .theme-toggle:hover {
+      background: var(--color-surface-offset);
+      color: var(--color-text);
+    }
+
+    .hero {
+      padding: clamp(var(--space-12), 10vw, var(--space-24)) 0 var(--space-16);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: var(--space-8);
+      align-items: end;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      padding: var(--space-2) var(--space-3);
+      border-radius: var(--radius-full);
+      background: var(--color-primary-highlight);
+      color: var(--color-primary);
+      font-size: var(--text-xs);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: var(--space-5);
+    }
+    h1, h2 {
+      font-family: var(--font-display);
+      font-weight: 500;
+      line-height: 1.03;
+      letter-spacing: -0.03em;
+    }
+    h1 {
+      font-size: var(--text-3xl);
+      max-width: 10ch;
+    }
+    .hero p {
+      margin-top: var(--space-5);
+      max-width: 58ch;
+      color: var(--color-text-muted);
+    }
+    .hero-actions {
+      margin-top: var(--space-8);
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-3);
+    }
+    .btn {
+      min-height: 48px;
+      padding: 0 var(--space-5);
+      border-radius: var(--radius-full);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid color-mix(in oklab, var(--color-text) 12%, transparent);
+    }
+    .btn-primary {
+      background: var(--color-primary);
+      color: var(--color-text-inverse);
+      border-color: transparent;
+    }
+    .btn-primary:hover { background: var(--color-primary-hover); }
+    .btn-secondary:hover { background: var(--color-surface-offset); }
+
+    .hero-aside {
+      background: var(--color-surface);
+      border: 1px solid color-mix(in oklab, var(--color-text) 12%, transparent);
+      border-radius: var(--radius-xl);
+      padding: var(--space-6);
+      box-shadow: var(--shadow-md);
+    }
+    .hero-aside h2 {
+      font-family: var(--font-body);
+      font-size: var(--text-lg);
+      font-weight: 500;
+      letter-spacing: -0.02em;
+    }
+    .meta-list {
+      display: grid;
+      gap: var(--space-4);
+      margin-top: var(--space-5);
+    }
+    .meta-item small {
+      display: block;
+      font-size: var(--text-xs);
+      color: var(--color-text-faint);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: var(--space-1);
+    }
+
+    section {
+      padding: clamp(var(--space-10), 8vw, var(--space-20)) 0;
+    }
+    .section-head {
+      display: grid;
+      grid-template-columns: 0.7fr 1.3fr;
+      gap: var(--space-6);
+      margin-bottom: var(--space-8);
+      align-items: start;
+    }
+    .section-head h2 { font-size: var(--text-2xl); }
+    .section-head p { color: var(--color-text-muted); max-width: 60ch; }
+
+    .projects {
+      display: grid;
+      gap: var(--space-5);
+    }
+    .project-card {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-6);
+      padding: var(--space-6);
+      background: var(--color-surface);
+      border: 1px solid color-mix(in oklab, var(--color-text) 12%, transparent);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-sm);
+      content-visibility: auto;
+    }
+    .project-card:hover { box-shadow: var(--shadow-md); }
+    .project-visual {
+      min-height: 320px;
+      border-radius: calc(var(--radius-xl) - var(--space-3));
+      overflow: hidden;
+      background: linear-gradient(160deg, var(--color-surface-offset), var(--color-surface-2));
+      border: 1px solid color-mix(in oklab, var(--color-text) 8%, transparent);
+      position: relative;
+      display: grid;
+      place-items: center;
+      isolation: isolate;
+    }
+    .project-visual::before {
+      content: "";
+      position: absolute;
+      inset: 12%;
+      border-radius: 50%;
+      background: color-mix(in oklab, var(--color-primary) 14%, transparent);
+      filter: blur(28px);
+      z-index: -1;
+    }
+    .project-poster {
+      width: min(86%, 440px);
+      aspect-ratio: 4 / 5;
+      border-radius: 1.4rem;
+      background: var(--color-surface-2);
+      box-shadow: var(--shadow-lg);
+      border: 1px solid color-mix(in oklab, var(--color-text) 10%, transparent);
+      padding: var(--space-5);
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      gap: var(--space-4);
+    }
+    .poster-tag {
+      font-size: var(--text-xs);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--color-text-muted);
+    }
+    .poster-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 2vw, 2.6rem);
+      line-height: 1;
+    }
+    .poster-block {
+      border-radius: var(--radius-lg);
+      background: var(--color-primary-highlight);
+      min-height: 100%;
+    }
+    .poster-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--color-text-muted);
+      font-size: var(--text-xs);
+    }
+
+    .project-content {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-5);
+    }
+    .project-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+      margin-bottom: var(--space-4);
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      min-height: 32px;
+      padding: 0 var(--space-3);
+      border-radius: var(--radius-full);
+      background: var(--color-surface-offset);
+      color: var(--color-text-muted);
+      font-size: var(--text-xs);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .project-content h3 {
+      font-size: var(--text-xl);
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      font-weight: 500;
+    }
+    .project-content p { color: var(--color-text-muted); }
+    .project-points {
+      list-style: none;
+      display: grid;
+      gap: var(--space-2);
+      color: var(--color-text);
+      font-size: var(--text-sm);
+    }
+    .project-points li::before {
+      content: "— ";
+      color: var(--color-primary);
+    }
+
+    .about-grid,
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-6);
+    }
+    .panel {
+      padding: var(--space-6);
+      background: var(--color-surface);
+      border-radius: var(--radius-xl);
+      border: 1px solid color-mix(in oklab, var(--color-text) 12%, transparent);
+    }
+    .panel h3 {
+      font-size: var(--text-lg);
+      margin-bottom: var(--space-4);
+      letter-spacing: -0.02em;
+    }
+    .stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+      margin-top: var(--space-5);
+    }
+
+    .timeline {
+      display: grid;
+      gap: var(--space-4);
+    }
+    .timeline article {
+      padding-top: var(--space-4);
+      border-top: 1px solid var(--color-divider);
+    }
+    .timeline article:first-child { padding-top: 0; border-top: 0; }
+    .timeline time {
+      display: block;
+      font-size: var(--text-xs);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--color-text-faint);
+      margin-bottom: var(--space-2);
+    }
+
+    .contact-list {
+      list-style: none;
+      display: grid;
+      gap: var(--space-3);
+      margin-top: var(--space-5);
+    }
+    .contact-list a {
+      display: inline-flex;
+      min-height: 44px;
+      align-items: center;
+      padding: var(--space-3) 0;
+      border-bottom: 1px solid var(--color-divider);
+    }
+    .contact-list a:hover { color: var(--color-primary); }
+
+    .site-footer {
+      padding: var(--space-8) 0 var(--space-12);
+      color: var(--color-text-muted);
+      border-top: 1px solid var(--color-divider);
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: var(--space-4);
+      flex-wrap: wrap;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 700ms ease, transform 700ms ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 920px) {
+      .hero-grid,
+      .section-head,
+      .project-card,
+      .about-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+      .project-visual { min-height: 240px; }
+      h1 { max-width: 12ch; }
+    }
+
+    @media (max-width: 640px) {
+      .header-inner {
+        align-items: flex-start;
+        padding: var(--space-3) 0;
+        flex-direction: column;
+      }
+      .nav-wrap {
+        width: 100%;
+        justify-content: space-between;
+      }
+      nav ul { gap: var(--space-1); }
+      nav a { padding-inline: var(--space-3); }
+      .hero-actions { flex-direction: column; align-items: stretch; }
+      .btn { width: 100%; }
+      .project-card,
+      .panel,
+      .hero-aside { padding: var(--space-5); }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Jiali Nie 首页">
+        <svg class="brand-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <path d="M13 50V14h8v28c0 4.4 2.9 7 7.1 7 4.3 0 7.2-2.6 7.2-7V14h8v19.7L51 14h0.7v36h-8V30.5L36 50h-7.8V32.3C28.2 43.5 21.9 50 13 50Z" fill="currentColor"/>
+        </svg>
+        <span class="brand-copy">
+          <strong>Jiali Nie</strong>
+          <span>Brand & Visual Design</span>
+        </span>
+      </a>
+
+      <div class="nav-wrap">
+        <nav aria-label="主导航">
+          <ul>
+            <li><a href="#work">Work</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="切换主题">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="container hero-grid">
+        <div class="reveal visible">
+          <span class="eyebrow">Selected Works / 2026</span>
+          <h1>为品牌建立清晰、年轻且可延展的视觉系统。</h1>
+          <p>我专注于品牌识别、视觉叙事、包装与界面表达，关注从策略到落地之间的连续性。这个网站整理了我近阶段最具代表性的项目，包括农产品品牌、国际化创意项目与商业空间视觉设计。</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#work">查看作品</a>
+            <a class="btn btn-secondary" href="#contact">联系合作</a>
+          </div>
+        </div>
+
+        <aside class="hero-aside reveal visible" aria-label="简介信息">
+          <h2>Profile</h2>
+          <div class="meta-list">
+            <div class="meta-item">
+              <small>Location</small>
+              <div>Hong Kong / 可远程协作</div>
+            </div>
+            <div class="meta-item">
+              <small>Focus</small>
+              <div>Brand Identity, Packaging, Visual Systems, UI</div>
+            </div>
+            <div class="meta-item">
+              <small>Approach</small>
+              <div>Research-driven, narrative-led, system-aware</div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="work">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2>Selected Work</h2>
+          <p>以下项目以“问题、策略、表达、应用”作为统一结构展示，适合继续扩展为完整 case study。你后续只需替换图片、成果数据和外链，就能直接用于求职或自我展示。</p>
+        </div>
+
+        <div class="projects">
+          <article class="project-card reveal">
+            <div class="project-visual" aria-hidden="true">
+              <div class="project-poster">
+                <div class="poster-tag">Brand Identity</div>
+                <div>
+                  <div class="poster-title">Chan<br>Guo<br>Zai</div>
+                </div>
+                <div class="poster-footer">
+                  <span>Lychee Brand</span>
+                  <span>2025</span>
+                </div>
+              </div>
+            </div>
+            <div class="project-content">
+              <div>
+                <div class="project-meta">
+                  <span class="chip">毕业设计</span>
+                  <span class="chip">农业品牌</span>
+                  <span class="chip">IP 化表达</span>
+                </div>
+                <h3>ChanGuoZai 东莞荔枝品牌身份设计</h3>
+                <p>围绕东莞荔枝的年轻化传播，建立从命名语气、IP 角色到包装与物料延展的一体化视觉识别，让地域农产品拥有更清晰的品牌人格与传播入口。</p>
+              </div>
+              <ul class="project-points">
+                <li>定义年轻、亲和、可传播的品牌语调。</li>
+                <li>统一标志、字体、主视觉与包装应用逻辑。</li>
+                <li>适合后续加入包装展开图、海报与社媒物料。</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="project-card reveal">
+            <div class="project-visual" aria-hidden="true">
+              <div class="project-poster">
+                <div class="poster-tag">Visual System</div>
+                <div>
+                  <div class="poster-title">Wave<br>table</div>
+                </div>
+                <div class="poster-footer">
+                  <span>Learning Studio</span>
+                  <span>US</span>
+                </div>
+              </div>
+            </div>
+            <div class="project-content">
+              <div>
+                <div class="project-meta">
+                  <span class="chip">国际项目</span>
+                  <span class="chip">品牌系统</span>
+                  <span class="chip">教育创意</span>
+                </div>
+                <h3>Wavetable 品牌视觉设计</h3>
+                <p>以 synthesis technology 为灵感来源，将学习体验转译为更具节奏感和系统性的视觉语言，兼顾品牌识别度与多场景应用的一致性。</p>
+              </div>
+              <ul class="project-points">
+                <li>可扩展为图形系统、版式规范与数字端适配展示。</li>
+                <li>适合补充 logo 演化、色彩规范与应用 mockup。</li>
+                <li>有助于体现国际化语境中的视觉判断能力。</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="project-card reveal">
+            <div class="project-visual" aria-hidden="true">
+              <div class="project-poster">
+                <div class="poster-tag">Spatial Identity</div>
+                <div>
+                  <div class="poster-title">Office<br>Café</div>
+                </div>
+                <div class="poster-footer">
+                  <span>Shared Space</span>
+                  <span>Retail</span>
+                </div>
+              </div>
+            </div>
+            <div class="project-content">
+              <div>
+                <div class="project-meta">
+                  <span class="chip">商业空间</span>
+                  <span class="chip">视觉识别</span>
+                  <span class="chip">都市人群</span>
+                </div>
+                <h3>共享办公室咖啡厅视觉识别</h3>
+                <p>针对偏时尚、城市化的办公人群，构建兼具效率感与社交氛围的品牌形象，重点处理空间标识、菜单语言、物料细节与品牌统一感。</p>
+              </div>
+              <ul class="project-points">
+                <li>适合展示空间导视、杯套、菜单和社交媒体延展。</li>
+                <li>能体现你在场景化品牌设计中的综合能力。</li>
+                <li>建议后续加入用户画像与消费路径分析。</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2>About</h2>
+          <p>我的兴趣集中在品牌视觉识别、插画表达、字体与包装，以及策略与审美之间如何形成完整系统。相比单点式“做图”，我更在意设计如何被理解、被记住，并最终进入真实应用场景。</p>
+        </div>
+
+        <div class="about-grid">
+          <div class="panel reveal">
+            <h3>Capabilities</h3>
+            <p>可承接品牌方向的基础研究、概念提炼、视觉系统建立、应用延展与界面表达，也能将项目整理成适合展示与投递的 case study 结构。</p>
+            <div class="stack" aria-label="技能标签">
+              <span class="chip">Brand Identity</span>
+              <span class="chip">Typography</span>
+              <span class="chip">Packaging</span>
+              <span class="chip">Visual Narrative</span>
+              <span class="chip">UI / Interaction</span>
+              <span class="chip">Illustration</span>
+            </div>
+          </div>
+
+          <div class="panel reveal">
+            <h3>Experience</h3>
+            <div class="timeline">
+              <article>
+                <time>Internship</time>
+                <p>杭州思默宁设计集团，参与品牌设计相关工作，积累商业项目中的执行与视觉判断经验。</p>
+              </article>
+              <article>
+                <time>Education</time>
+                <p>学习品牌形象设计、字体设计、包装设计、商业插画、广告策划、用户研究与交互/UI 设计等方向。</p>
+              </article>
+              <article>
+                <time>Method</time>
+                <p>从调研与问题定义出发，形成视觉策略，再进入标志、字体、图形、包装、界面或物料层面的系统化表达。</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2>Contact</h2>
+          <p>这是一版可直接上线的静态作品集首页。正式发布前，建议你把邮箱、社媒链接、项目封面图和 PDF 简历替换为自己的真实信息，再补上每个项目详情页或 Behance 跳转。</p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="panel reveal">
+            <h3>联系方式</h3>
+            <p>建议至少保留一个高频联系入口和一个作品平台入口，减少 HR 或合作方的跳转成本。</p>
+            <ul class="contact-list">
+              <li><a href="mailto:hello@jialinie.com">hello@jialinie.com</a></li>
+              <li><a href="https://www.behance.net/" target="_blank" rel="noopener noreferrer">Behance / 上传完整案例</a></li>
+              <li><a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn / 专业经历展示</a></li>
+            </ul>
+          </div>
+
+          <div class="panel reveal">
+            <h3>上线前替换清单</h3>
+            <div class="timeline">
+              <article>
+                <time>01</time>
+                <p>把示例邮箱与外链替换为你的真实联系方式。</p>
+              </article>
+              <article>
+                <time>02</time>
+                <p>给每个项目补充真实封面图、过程图、成果图与结果说明。</p>
+              </article>
+              <article>
+                <time>03</time>
+                <p>如需双语版本，可复制各模块内容改成中英双列或加语言切换。</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© 2026 Jiali Nie</p>
+      <p>Portfolio website template, ready for deployment.</p>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const toggle = document.querySelector('[data-theme-toggle]');
+      let theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      root.setAttribute('data-theme', theme);
+
+      const renderIcon = () => {
+        toggle.innerHTML = theme === 'dark'
+          ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>'
+          : '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+        toggle.setAttribute('aria-label', theme === 'dark' ? '切换到浅色模式' : '切换到深色模式');
+      };
+      renderIcon();
+
+      toggle.addEventListener('click', () => {
+        theme = theme === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', theme);
+        renderIcon();
+      });
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.18 });
+
+      document.querySelectorAll('.reveal:not(.visible)').forEach((el) => observer.observe(el));
+    })();
+  </script>
+</body>
+</html>
